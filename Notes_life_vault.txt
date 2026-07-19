@@ -1,0 +1,41 @@
+notes:
+Folder strcture:
+	lib/
+	│
+	├── core/                   # Common files jo puri app me use honge
+	│   ├── constants/          # Colors, text styles, app strings
+	│   ├── security/           # Encryption logic, Biometric setup
+	│   ├── storage/            # Isar Database ka main setup
+	│   └── theme/              # Light/Dark mode themes
+	│
+	├── features/               # Aapke actual app ke modules (Phase-wise badhenge)
+	│   │
+	│   ├── auth/               # Feature 1: PIN & Biometric lock
+	│   │   ├── screens/        # UI (Welcome, PIN setup, Lock screen)
+	│   │   ├── controllers/    # Logic (PIN verify karna)
+	│   │   └── services/       # Secure storage me PIN/keys save karna
+	│   │
+	│   ├── vault/              # Feature 2: Document management
+	│   │   ├── screens/        # UI (Home dashboard, Upload, Doc details)
+	│   │   ├── controllers/    # Logic (Search, Filter, Categories manage karna)
+	│   │   ├── models/         # Document ka data structure (Isar collections)
+	│   │   └── services/       # Isar DB me save/delete karna, OCR run karna
+	│   │
+	│   └── settings/           # Feature 3: Backup, Export, Theme toggle
+	│       ├── screens/
+	│       └── controllers/
+	│
+	└── main.dart               # App ka starting point
+
+create Base Project folder:
+	>> flutter create life_vault
+	
+	: For Isar (Database), Riverpod (State Management), aur path_provider (Local storage path) chahiye. Install.
+# Main packages
+	>> flutter pub add isar isar_flutter_libs path_provider flutter_riverpod
+
+# Code generators (Dev dependencies)
+	>> flutter pub add dev:build_runner dev:
+	
+# to get package from pubsc.yaml
+	>> flutter pub get
